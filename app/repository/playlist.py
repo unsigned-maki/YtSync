@@ -25,6 +25,20 @@ class PlaylistRedisRepository:
         self.redis.hset(f"playlists:{playlist.id}", mapping=playlist_dump)
         return playlist
 
+    def delete_playlist(self, playlist_id: str):
+        self.redis.delete(f"playlists:{playlist_id}")
+
+    def get_all_playlist_keys(self) -> List[str]:
+        return self.redis.keys("playlists:*")
+
+    def read_all_playlists(self) -> List[PlaylistModel]:
+        playlists = []
+
+        for key in self.get_all_playlist_keys():
+            playlists.append(self.read_playlist(key))
+
+        return playlists
+
 
 class PlaylistYtRepository:
     def __init__(self):
