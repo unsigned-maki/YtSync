@@ -9,6 +9,7 @@ class VideoModel(BaseModel):
     uploader: str = Field(frozen=True)
     channel_id: str = Field(frozen=True)
     channel: str = Field(frozen=True)
+    remote_exists: bool = Field(frozen=False, default=True)
 
 class PlaylistModel(BaseModel):
     id: str = Field(frozen=True)
@@ -67,3 +68,5 @@ class PlaylistModel(BaseModel):
         if info.data["preferred_vcodec"] == "avc1":
             if v == "1440p" or v == "4K":
                 raise ValueError("H.264 video codec is not recommended for videos with higher resolution.")
+
+        return v
